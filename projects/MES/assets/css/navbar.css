@@ -1,0 +1,165 @@
+.navbar{
+    position:sticky;
+    top:20px;
+    z-index:1000;
+    transition:all .35s ease;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:1.3rem;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+nav a{
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:600;
+    transition:all .3s ease;
+}
+
+nav a:hover{
+    background:rgba(255,122,89,.12);
+    transform:translateY(-2px);
+}
+
+nav a.active{
+    background:var(--gradient-primary);
+    color:#fff;
+    box-shadow:
+        0 10px 25px rgba(255,122,89,.25);
+}
+
+.theme-btn{
+    min-width:120px;
+    height:48px;
+    border-radius:50px;
+    font-size:.95rem;
+    font-weight:700;
+    color:#fff;
+    background:var(--gradient-primary);
+    box-shadow:
+        0 15px 30px rgba(255,122,89,.25);
+}
+
+.theme-btn:active{
+    transform:scale(.96);
+}
+
+@media (max-width:1100px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+        padding:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+}
+
+@media (max-width:768px){
+
+    .logo{
+        font-size:1rem;
+        text-align:center;
+    }
+
+    nav ul{
+        gap:10px;
+    }
+
+    nav a{
+        padding:8px 14px;
+        font-size:.9rem;
+    }
+
+    .theme-btn{
+        width:100%;
+    }
+}
+
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+    padding:10px;
+    position:relative;
+    z-index:9999;
+}
+
+.light-theme .menu-toggle{
+    color:#1e293b;
+}
+
+.dark-theme .menu-toggle{
+    color:#ffffff;
+}
+
+@media (max-width:768px){
+
+    .menu-toggle{
+        display:block;
+        order:1;
+    }
+
+    nav{
+        width:100%;
+    }
+
+   nav ul{
+        display:none;
+        flex-direction:column;
+        width:100%;
+        padding:20px;
+        border-radius:15px;
+        margin-top:15px;
+        gap:15px;
+    }
+
+    .light-theme nav ul{
+        background:rgba(255,255,255,.96);
+        box-shadow:0 10px 30px rgba(0,0,0,.1);
+    }
+
+    .dark-theme nav ul{
+        background:rgba(20,20,40,.97);
+    }
+
+    nav ul.active{
+        display:flex;
+    }
+
+    .navbar{
+        flex-direction:column;
+        align-items:stretch;
+        gap:15px;
+    }
+
+    nav a{
+        display:block;
+        text-align:center;
+        width:100%;
+    }
+
+    .theme-btn{
+        width:100%;
+    }
+}
+
+

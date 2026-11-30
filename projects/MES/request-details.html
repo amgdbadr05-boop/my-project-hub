@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>تفاصيل طلب الصيانة</title>
+
+        <link rel="stylesheet" href="assets/css/variables.css">
+        <link rel="stylesheet" href="assets/css/reset.css">
+        <link rel="stylesheet" href="assets/css/global.css">
+        <link rel="stylesheet" href="assets/css/animations.css">
+        <link rel="stylesheet" href="assets/css/theme.css">
+        <link rel="stylesheet" href="assets/css/navbar.css">
+        <link rel="stylesheet" href="assets/css/footer.css">
+        <link rel="stylesheet" href="assets/css/pages.css">
+        <link rel="stylesheet" href="assets/css/responsive.css">
+    </head>
+
+    <body class="light-theme">
+
+        <div class="background-blur">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="orb orb-3"></span>
+        </div>
+
+        <header class="navbar glass">
+            <div class="logo">
+                نظام صيانة الأجهزة الطبية
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="devices.html">الأجهزة</a></li>
+                    <li><a href="maintenance-request.html">طلب صيانة</a></li>
+                    <li><a href="track-request.html">تتبع الطلب</a></li>
+                    <li><a href="request-details.html" class="active">تفاصيل الطلب</a></li>
+                </ul>
+            </nav>
+
+            <button id="themeToggle" class="theme-btn">
+                تبديل النمط
+            </button>
+        </header>
+
+        <section class="page-container">
+
+            <div class="page-header fade-up">
+                <h1>تفاصيل طلب الصيانة</h1>
+                <p>
+                    معلومات تفصيلية عن طلب الصيانة الحالي.
+                </p>
+            </div>
+
+            <div class="content-grid">
+
+                <div class="glass-box reveal">
+                    <h2>بيانات الطلب</h2>
+
+                    <p><strong>رقم الطلب:</strong> MR-2026-001</p>
+                    <p><strong>الحالة:</strong> قيد التنفيذ</p>
+                    <p><strong>التاريخ:</strong> 30/06/2026</p>
+                    <p><strong>الأولوية:</strong> عالية</p>
+                </div>
+
+                <div class="glass-box reveal">
+                    <h2>بيانات الجهاز</h2>
+
+                    <p><strong>اسم الجهاز:</strong> جهاز الأشعة</p>
+                    <p><strong>الرقم التسلسلي:</strong> XR-4587</p>
+                    <p><strong>القسم:</strong> الأشعة</p>
+                    <p><strong>المستشفى:</strong> المستشفى المركزي</p>
+                </div>
+
+                <div class="glass-box reveal">
+                    <h2>وصف المشكلة</h2>
+
+                    <p>
+                        توقف الجهاز عن العمل أثناء التشغيل
+                        وظهور رسالة خطأ تتطلب فحص وحدة الطاقة.
+                    </p>
+                </div>
+
+                <div class="glass-box reveal">
+                    <h2>حالة التنفيذ</h2>
+
+                    <p>✓ تم استلام الطلب</p>
+                    <p>✓ تم تحويله للفني</p>
+                    <p>⏳ جاري الإصلاح</p>
+                    <p>○ لم يتم الإغلاق بعد</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer glass">
+            <p>
+                © 2026 نظام إدارة وصيانة الأجهزة الطبية
+            </p>
+        </footer>
+
+        <script src="assets/js/theme-switcher.js"></script>
+        <script src="assets/js/animations.js"></script>
+        <script src="assets/js/app.js"></script>
+        <script src="assets/js/navbar.js"></script>
+
+    <script src="assets/js/frontend-demo.js"></script>
+</body>
+</html>

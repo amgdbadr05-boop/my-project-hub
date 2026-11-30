@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مولد الاقتباسات الملهمة | Inspirational Quote Generator</title>
+  <!-- Google Fonts: Tajawal for Arabic, Outfit for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Elements -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app-container">
+
+    <!-- Header Controls -->
+    <header class="app-header">
+      <!-- App Brand Logo & Title -->
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-quote-right"></i>
+        </div>
+        <h1 id="app-title">مُقتَبَسَات</h1>
+      </div>
+
+      <!-- Header Action Controls -->
+      <div class="header-actions">
+        <!-- Favorites Modal Trigger -->
+        <button id="favorites-btn" class="icon-btn" title="المفضلة | Favorites" aria-label="Favorites">
+          <i class="fa-regular fa-bookmark"></i>
+          <span id="fav-badge" class="badge">0</span>
+        </button>
+
+        <!-- Language Switcher Button -->
+        <button id="lang-toggle-btn" class="lang-toggle-btn" title="تغيير اللغة | Switch Language">
+          <i class="fa-solid fa-globe"></i>
+          <span id="lang-label">English</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Quote Card -->
+    <section class="quote-card-wrapper">
+      <div class="quote-card" id="quote-card">
+        
+        <!-- Category Filter & Decorative Quote Icon -->
+        <div class="card-top">
+          <div class="category-selector">
+            <select id="category-select" class="category-dropdown" aria-label="Select Category">
+              <option value="all" id="cat-opt-all">✨ جميع التصنيفات</option>
+              <option value="motivation" id="cat-opt-motivation">🔥 تحفيز</option>
+              <option value="wisdom" id="cat-opt-wisdom">🧠 حكمة</option>
+              <option value="success" id="cat-opt-success">🏆 نجاح</option>
+              <option value="life" id="cat-opt-life">🌱 الحياة</option>
+            </select>
+          </div>
+          <div class="decorative-quote-mark">
+            <i class="fa-solid fa-quote-left"></i>
+          </div>
+        </div>
+
+        <!-- Quote Body Content -->
+        <div class="quote-content" id="quote-content-box">
+          <p class="quote-text" id="quote-text">
+            "النجاح ليس مفتاح السعادة، بل السعادة هي مفتاح النجاح. إذا كنت تحب ما تفعل، فستكون ناجحاً."
+          </p>
+          <div class="quote-author-wrapper">
+            <span class="author-dash">—</span>
+            <span class="quote-author" id="quote-author">ألبرت شفايتزر</span>
+          </div>
+        </div>
+
+        <!-- Card Footer Actions (Speech, Copy, Tweet, Bookmark) -->
+        <div class="card-footer">
+          <div class="quick-actions">
+            <!-- Audio Speech Button -->
+            <button id="speech-btn" class="action-btn" title="استماع للاقتباس | Listen" aria-label="Listen">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <!-- Copy to Clipboard Button -->
+            <button id="copy-btn" class="action-btn" title="نسخ الاقتباس | Copy" aria-label="Copy">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+            <!-- Share on Twitter/X -->
+            <button id="twitter-btn" class="action-btn" title="مشاركة على منصة X | Share" aria-label="Share">
+              <i class="fa-brands fa-x-twitter"></i>
+            </button>
+            <!-- Bookmark Favorite -->
+            <button id="bookmark-btn" class="action-btn" title="حفظ في المفضلة | Save" aria-label="Bookmark">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+
+          <!-- Generate New Quote Primary Button -->
+          <button id="new-quote-btn" class="btn-primary">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span id="new-quote-label">اقتباس جديد</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Credit -->
+    <footer class="app-footer">
+      <p id="footer-text">صُمّم بحب ✨ اقتباسات ملهمة يومية متجددة</p>
+    </footer>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast hidden" role="alert" aria-live="polite">
+    <div class="toast-icon">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="toast-message" id="toast-message">تم نسخ الاقتباس إلى الحافظة بنجاح!</div>
+  </div>
+
+  <!-- Favorites Modal Container -->
+  <div id="fav-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title"><i class="fa-solid fa-heart"></i> الاقتباسات المفضلة</h2>
+        <button id="close-modal-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="fav-list-container">
+        <!-- Dynamic Favorites items populated via JS -->
+      </div>
+      <div class="modal-footer">
+        <button id="clear-favs-btn" class="btn-secondary">
+          <i class="fa-solid fa-trash-can"></i>
+          <span id="clear-favs-label">مسح الكل</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

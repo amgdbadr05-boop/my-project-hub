@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>طلب صيانة</title>
+
+        <link rel="stylesheet" href="assets/css/variables.css">
+        <link rel="stylesheet" href="assets/css/reset.css">
+        <link rel="stylesheet" href="assets/css/global.css">
+        <link rel="stylesheet" href="assets/css/animations.css">
+        <link rel="stylesheet" href="assets/css/theme.css">
+        <link rel="stylesheet" href="assets/css/navbar.css">
+        <link rel="stylesheet" href="assets/css/footer.css">
+        <link rel="stylesheet" href="assets/css/pages.css">
+        <link rel="stylesheet" href="assets/css/forms.css">
+        <link rel="stylesheet" href="assets/css/responsive.css">
+    </head>
+
+    <body class="light-theme">
+
+        <div class="background-blur">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="orb orb-3"></span>
+        </div>
+
+        <header class="navbar glass">
+
+            <div class="logo">
+                نظام صيانة الأجهزة الطبية
+            </div>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="devices.html">الأجهزة</a></li>
+                    <li><a href="maintenance-request.html" class="active">طلب صيانة</a></li>
+                    <li><a href="track-request.html">تتبع الطلب</a></li>
+                    <li><a href="contact.html">تواصل</a></li>
+                </ul>
+            </nav>
+
+            <button id="themeToggle"
+                    class="theme-btn">
+                تبديل النمط
+            </button>
+
+        </header>
+
+        <section class="page-container">
+
+            <div class="page-header fade-up">
+
+                <h1>
+                    إرسال طلب صيانة
+                </h1>
+
+                <p>
+                    قم بإدخال بيانات الجهاز
+                    لإرسال طلب الصيانة.
+                </p>
+
+            </div>
+
+            <form
+                id="maintenanceForm"
+                class="glass-box reveal">
+
+                <div class="form-group">
+                    <label>
+                        اسم المستشفى
+                    </label>
+
+                    <input
+                        id="hospital"
+                        type="text"
+                        placeholder="أدخل اسم المستشفى"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        المحافظة
+                    </label>
+
+                    <select
+                        id="governorate"
+                        required>
+
+                        <option value="">
+                            اختر المحافظة
+                        </option>
+
+                        <option>أمانة العاصمة</option>
+                        <option>صنعاء</option>
+                        <option>عدن</option>
+                        <option>تعز</option>
+                        <option>الحديدة</option>
+                        <option>إب</option>
+                        <option>حضرموت</option>
+                        <option>ذمار</option>
+                        <option>المحويت</option>
+                        <option>عمران</option>
+                        <option>صعدة</option>
+                        <option>حجة</option>
+                        <option>البيضاء</option>
+                        <option>مأرب</option>
+                        <option>الجوف</option>
+                        <option>شبوة</option>
+                        <option>أبين</option>
+                        <option>لحج</option>
+                        <option>الضالع</option>
+                        <option>المهرة</option>
+                        <option>ريمة</option>
+                        <option>أرخبيل سقطرى</option>
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        القسم
+                    </label>
+
+                    <select
+                        id="department"
+                        required>
+
+                        <option value="">
+                            اختر القسم
+                        </option>
+
+                        <option value="imaging">
+                            أجهزة التصوير الطبي
+                        </option>
+
+                        <option value="cardiology">
+                            أجهزة القلب
+                        </option>
+
+                        <option value="icu">
+                            أجهزة العناية المركزة
+                        </option>
+
+                        <option value="lab">
+                            أجهزة المختبرات
+                        </option>
+
+                        <option value="operation">
+                            أجهزة غرف العمليات
+                        </option>
+
+                        <option value="dialysis">
+                            أجهزة الكلى وغسيل الكلى
+                        </option>
+
+                        <option value="nicu">
+                            أجهزة حديثي الولادة
+                        </option>
+
+                        <option value="dental">
+                            أجهزة الأسنان
+                        </option>
+
+                        <option value="sterilization">
+                            أجهزة التعقيم
+                        </option>
+
+                        <option value="emergency">
+                            أجهزة الطوارئ والإنعاش
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        الجهاز
+                    </label>
+
+                    <select
+                        id="device"
+                        required>
+
+                        <option value="">
+                            اختر القسم أولاً
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        الرقم التسلسلي
+                    </label>
+
+                    <input
+                        id="serial"
+                        type="text"
+                        placeholder="أدخل الرقم التسلسلي"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        نوع العطل
+                    </label>
+
+                    <select
+                        id="fault"
+                        required>
+
+                        <option value="">
+                            اختر نوع العطل
+                        </option>
+
+                        <option>
+                            عطل كهربائي
+                        </option>
+
+                        <option>
+                            عطل ميكانيكي
+                        </option>
+
+                        <option>
+                            عطل إلكتروني
+                        </option>
+
+                        <option>
+                            عطل برمجي
+                        </option>
+
+                        <option>
+                            معايرة الجهاز
+                        </option>
+
+                        <option>
+                            صيانة دورية
+                        </option>
+
+                        <option>
+                            استبدال قطع
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        وصف المشكلة
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="6"
+                        placeholder="اكتب وصف المشكلة"
+                        required></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn primary">
+
+                    إرسال الطلب
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <footer class="footer glass">
+
+            <p>
+                © 2026 نظام إدارة وصيانة الأجهزة الطبية
+            </p>
+
+        </footer>
+
+        <script src="assets/js/theme-switcher.js"></script>
+        <script src="assets/js/animations.js"></script>
+        <script src="assets/js/app.js"></script>
+        <script src="assets/js/validation.js"></script>
+        
+        <script src="assets/js/navbar.js"></script>
+
+    <script src="assets/js/frontend-demo.js"></script>
+</body>
+</html>

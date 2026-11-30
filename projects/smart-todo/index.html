@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق قائمة المهام الذكية | Smart To-Do List</title>
+    <!-- Google Fonts: Cairo & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="background-decorations">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+        <div class="glow-sphere sphere-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="header-top">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>مهامي الذكية</h1>
+                        <p class="subtitle">Smart To-Do List</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button id="sound-toggle-btn" class="icon-btn" title="تفعيل/كتم الصوت">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button id="theme-toggle-btn" class="icon-btn" title="تبديل المظهر">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="date-progress-section">
+                <div class="date-badge">
+                    <i class="fa-regular fa-calendar-alt"></i>
+                    <span id="current-date-text">اليوم، 25 يوليو</span>
+                </div>
+                <div class="overall-progress">
+                    <div class="progress-info">
+                        <span>نسبة الإنجاز</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Card Body -->
+        <main class="main-card">
+            <!-- Add Task Form -->
+            <section class="task-input-section">
+                <form id="add-task-form" autocomplete="off">
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-pencil input-icon"></i>
+                            <input type="text" id="task-input" placeholder="ما هي مهمتك التالية اليوم؟" maxlength="120">
+                            <button type="button" id="clear-input-btn" class="clear-input-btn hidden">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="add-task-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة</span>
+                        </button>
+                    </div>
+
+                    <!-- Task Meta Options (Category & Priority) -->
+                    <div class="input-options-row">
+                        <div class="option-item">
+                            <label><i class="fa-solid fa-tag"></i> التصنيف:</label>
+                            <select id="task-category-select">
+                                <option value="work">💼 العمل</option>
+                                <option value="personal" selected>👤 شخصي</option>
+                                <option value="study">📚 الدراسة</option>
+                                <option value="health">🌱 الصحة والرياضة</option>
+                                <option value="shopping">🛒 التسوق</option>
+                            </select>
+                        </div>
+
+                        <div class="option-item">
+                            <label><i class="fa-solid fa-flag"></i> الأولوية:</label>
+                            <select id="task-priority-select">
+                                <option value="low">منخفضة 🟢</option>
+                                <option value="medium" selected>متوسطة 🟡</option>
+                                <option value="high">عالية 🔴</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Stats & Filter Bar -->
+            <section class="controls-section">
+                <!-- Search & Filters -->
+                <div class="search-filter-wrapper">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="بحث في المهام...">
+                    </div>
+
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">الكل (<span id="count-all">0</span>)</button>
+                        <button class="filter-btn" data-filter="active">قيد التنفيذ (<span id="count-active">0</span>)</button>
+                        <button class="filter-btn" data-filter="completed">المكتملة (<span id="count-completed">0</span>)</button>
+                    </div>
+                </div>
+
+                <!-- Secondary Control Bar (Category Filter & Quick Batch Actions) -->
+                <div class="secondary-controls">
+                    <div class="category-filter-dropdown">
+                        <i class="fa-solid fa-filter"></i>
+                        <select id="filter-category-select">
+                            <option value="all">كل التصنيفات</option>
+                            <option value="work">💼 العمل</option>
+                            <option value="personal">👤 شخصي</option>
+                            <option value="study">📚 الدراسة</option>
+                            <option value="health">🌱 الصحة والرياضة</option>
+                            <option value="shopping">🛒 التسوق</option>
+                        </select>
+                    </div>
+
+                    <div class="batch-actions">
+                        <button id="clear-completed-btn" class="text-btn danger-text-btn" title="حذف كل المهام المكتملة">
+                            <i class="fa-regular fa-trash-can"></i> مسح المكتملة
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task List Container -->
+            <section class="task-list-section">
+                <ul id="task-list" class="task-list">
+                    <!-- Dynamic tasks will be inserted here via JS -->
+                </ul>
+
+                <!-- Empty State View -->
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-illustration">
+                        <i class="fa-regular fa-clipboard"></i>
+                    </div>
+                    <h3>لا توجد مهام حالياً!</h3>
+                    <p id="empty-state-text">أضف مهمتك الأولى وابدأ يومك بإنجازات رائعة ✨</p>
+                </div>
+            </section>
+
+            <!-- Footer Stats summary -->
+            <footer class="card-footer">
+                <div class="stats-counter">
+                    <span>متبقي <strong id="remaining-count">0</strong> مهام</span>
+                </div>
+                <div class="storage-indicator">
+                    <i class="fa-solid fa-hard-drive"></i>
+                    <span>حفظ تلقائي (LocalStorage)</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

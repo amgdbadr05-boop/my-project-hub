@@ -1,0 +1,96 @@
+form{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    max-width:900px;
+    margin:auto;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.form-group label{
+    font-size:1rem;
+    font-weight:700;
+    color:var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:18px 22px;
+    border-radius:18px;
+    background:rgba(255,255,255,.15);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:1rem;
+    transition:all .3s ease;
+    backdrop-filter:blur(10px);
+}
+
+.dark-theme .form-group input,
+.dark-theme .form-group select,
+.dark-theme .form-group textarea{
+    background:rgba(255,255,255,.04);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+    border-color:var(--primary);
+    box-shadow:
+        0 0 0 4px rgba(255,122,89,.15);
+    transform:translateY(-2px);
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:140px;
+}
+
+.form-group select{
+    cursor:pointer;
+}
+
+.form-group option{
+    background:var(--surface-solid);
+    color:var(--text);
+}
+
+form .btn{
+    margin-top:10px;
+    width:220px;
+    align-self:center;
+}
+
+.form-error{
+    color:var(--danger);
+    font-size:.85rem;
+}
+
+.form-success{
+    color:var(--success);
+    font-size:.9rem;
+}
+
+.glass-box form,
+form.glass-box{
+    padding:40px;
+    border-radius:var(--radius-lg);
+}
+
+@media(max-width:768px){
+
+    .glass-box form,
+    form.glass-box{
+        padding:25px;
+    }
+
+    form .btn{
+        width:100%;
+    }
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "name": {
+      "en": "MES — Medical Equipment Maintenance System",
+      "ar": "نظام صيانة الأجهزة الطبية"
+    },
+    "description": {
+      "en": "A modern platform for medical equipment maintenance, service requests, equipment management, and maintenance request tracking.",
+      "ar": "منصة حديثة لصيانة الأجهزة الطبية وإدارة المعدات وتقديم طلبات الصيانة ومتابعة حالتها."
+    },
+    "image": "assets/images/MES.png",
+    "projectUrl": "projects/MES/index.html",
+    "githubUrl": "",
+    "category": "Healthcare"
+  },
+
+  {
+    "id": 2,
+    "name": {
+      "en": "Memory Card Game",
+      "ar": "لعبة الذاكرة"
+    },
+    "description": {
+      "en": "An interactive memory card game featuring multiple difficulty levels, customizable themes, sound effects, and real-time performance tracking.",
+      "ar": "لعبة ذاكرة تفاعلية تتميز بمستويات صعوبة متعددة، وثيمات متنوعة، ومؤثرات صوتية، وتتبع الأداء أثناء اللعب."
+    },
+    "image": "assets/images/memory-game.png",
+    "projectUrl": "projects/memory-game-main/index.html",
+    "githubUrl": "",
+    "category": "Games"
+  },
+
+
+  {
+    "id": 3,
+    "name": {
+      "en": "Bilingual Inspirational Quote Generator",
+      "ar": "مولد الاقتباسات الملهمة"
+    },
+    "description": {
+      "en": "An elegant bilingual quote generator featuring inspirational quotes, category filtering, text-to-speech, favorites, and social sharing in Arabic and English.",
+      "ar": "مولد اقتباسات ملهمة بتصميم عصري يدعم اللغتين العربية والإنجليزية، مع تصفية الاقتباسات حسب التصنيف، والقراءة الصوتية، وحفظ المفضلة، والمشاركة عبر وسائل التواصل."
+    },
+    "image": "assets/images/quote-generator.png",
+    "projectUrl": "projects/Bilingual-Inspirational-Quote-Generator/index.html",
+    "githubUrl": "",
+    "category": "Lifestyle"
+  },
+
+
+  {
+    "id": 4,
+    "name": {
+      "en": "Personal Profile — Software Engineer",
+      "ar": "الملف الشخصي — مهندس برمجيات"
+    },
+    "description": {
+      "en": "A modern bilingual personal portfolio showcasing professional skills, educational background, personal information, and contact details with elegant animations and dual themes.",
+      "ar": "موقع شخصي عصري ثنائي اللغة يعرض المهارات المهنية والمؤهلات التعليمية والمعلومات الشخصية ووسائل التواصل، مع تأثيرات حركية أنيقة ووضعين للعرض."
+    },
+    "image": "assets/images/my-profile.png",
+    "projectUrl": "projects/my-profile-frontend-main/index.html",
+    "githubUrl": "",
+    "category": "Portfolio"
+  },
+
+
+  {
+    "id": 5,
+    "name": {
+      "en": "Ledgerly — Accounting Management",
+      "ar": "ليدجرلي — نظام إدارة المحاسبة"
+    },
+    "description": {
+      "en": "A modern double-entry accounting management application featuring a financial dashboard, transaction management, debit and credit tracking, category filtering, and local data storage.",
+      "ar": "تطبيق عصري لإدارة المحاسبة بنظام القيد المزدوج، يتضمن لوحة معلومات مالية، وإدارة المعاملات، وتتبع القيود المدينة والدائنة، والتصفية حسب التصنيف، وحفظ البيانات محليًا."
+    },
+    "image": "assets/images/ledgerly.png",
+    "projectUrl": "projects/ledgerly/index.html",
+    "githubUrl": "",
+    "category": "Finance"
+  },
+
+  
+
+  {
+    "id": 6,
+    "name": {
+      "en": "Smart To-Do List",
+      "ar": "مهامي الذكية"
+    },
+    "description": {
+      "en": "A modern task management application featuring task categories, priority levels, progress tracking, smart filtering, sound effects, and customizable dark and light themes.",
+      "ar": "تطبيق عصري لإدارة المهام اليومية، يدعم تصنيف المهام وتحديد الأولويات وتتبع نسبة الإنجاز والبحث والتصفية الذكية والمؤثرات الصوتية والوضعين الداكن والفاتح."
+    },
+    "image": "assets/images/smart-todo.png",
+    "projectUrl": "projects/smart-todo/index.html",
+    "githubUrl": "",
+    "category": "Productivity"
+  },
+
+
+  {
+    "id": 7,
+    "name": {
+      "en": "CalcNova — Smart Calculator Suite",
+      "ar": "كالك نوفا — الحاسبة الذكية"
+    },
+    "description": {
+      "en": "A modern all-in-one calculator suite featuring standard, scientific, BMI, mortgage, and salary calculators in a responsive Arabic interface.",
+      "ar": "مجموعة حاسبات ذكية متكاملة تشمل الحاسبة العادية والعلمية، وحاسبة مؤشر كتلة الجسم، والتمويل العقاري، والرواتب، بواجهة عربية عصرية ومتجاوبة."
+    },
+    "image": "assets/images/calcnova.png",
+    "projectUrl": "projects/calcnova/index.html",
+    "githubUrl": "",
+    "category": "Utilities"
+  }
+
+
+
+
+
+
+
+]

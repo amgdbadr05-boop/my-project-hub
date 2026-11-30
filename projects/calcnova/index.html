@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth overflow-x-hidden w-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>حاسبتي الذكية | حاسبة عادية وعلمية احترافية متجاوية</title>
+  <meta name="description" content="حاسبة عادية وعلمية تفاعلية بتصميم الزمرد والأوبسيديان الفاخر، متجاوبة 100% مع كافة الشاشات وأجهزة الجوال.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-zinc-100 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 font-cairo min-h-screen flex flex-col justify-between transition-colors duration-300 relative overflow-x-hidden w-full selection:bg-emerald-500 selection:text-white">
+
+  <!-- Background Decorative Glow Blurs (Safely clipped inside container) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+    <div class="glow-bg bg-emerald-500/15 dark:bg-emerald-500/10 w-[350px] sm:w-[450px] h-[350px] sm:h-[450px] -top-20 -right-20"></div>
+    <div class="glow-bg bg-amber-500/15 dark:bg-amber-500/10 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bottom-0 -left-20"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-[280px] sm:max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Responsive Compact Header -->
+  <header class="sticky top-0 z-40 glass-nav w-full">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-1.5 sm:space-x-2.5 space-x-reverse shrink-0">
+        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl gradient-bg flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+          <i data-lucide="calculator" class="w-4 h-4 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-xl font-black tracking-tight gradient-text leading-tight">حاسبتي الذكية</h1>
+          <p class="hidden sm:block text-[10px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-medium">عادية وعلمية متجاوبة</p>
+        </div>
+      </div>
+
+      <!-- Controls Right (Mode Switcher + Tools) -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink">
+        
+        <!-- Mode Switcher -->
+        <div class="flex items-center p-0.5 sm:p-1 bg-zinc-200/80 dark:bg-zinc-800/80 rounded-xl sm:rounded-2xl">
+          <button id="mode-standard" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm bg-emerald-600 text-white shadow transition-all">
+            عادية
+          </button>
+          <button id="mode-scientific" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+            علمية
+          </button>
+        </div>
+
+        <!-- History & Dark Mode Buttons -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button id="history-toggle-btn" title="سجل الحسابات" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl glass-card flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:text-emerald-500 transition-all shrink-0">
+            <i data-lucide="history" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+          <button id="theme-toggle" title="الوضع المظلم" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl glass-card flex items-center justify-center text-zinc-700 dark:text-zinc-200 hover:text-emerald-500 transition-all shrink-0">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Calculator Container (Fully Centered and Responsive) -->
+  <main class="flex-grow flex items-center justify-center p-2.5 sm:p-6 md:p-8 py-4 sm:py-8 w-full max-w-full">
+    <div class="w-full max-w-[440px] mx-auto relative">
+      
+      <!-- Calculator Card -->
+      <div class="glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3 sm:space-y-4 shadow-2xl relative border border-zinc-200/80 dark:border-zinc-800/80 w-full">
+        
+        <!-- Display Screen Container -->
+        <div class="display-screen rounded-xl sm:rounded-2xl p-3 sm:p-4 text-left font-mono space-y-1 shadow-inner relative min-h-[95px] sm:min-h-[120px] flex flex-col justify-between overflow-hidden w-full" dir="ltr">
+          
+          <!-- Top Badges & Expression Row -->
+          <div class="flex items-center justify-between text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 min-h-[20px] w-full">
+            <div class="flex items-center gap-1.5">
+              <span id="memory-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] sm:text-xs font-bold">M</span>
+              <button id="angle-unit-btn" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] sm:text-xs font-bold hover:bg-amber-500/30 transition-colors">DEG</button>
+            </div>
+            <div id="expression-display" class="truncate max-w-[170px] sm:max-w-[260px] text-right font-sans text-zinc-400 dark:text-zinc-500 text-[11px] sm:text-xs"></div>
+          </div>
+
+          <!-- Main Input Primary Output -->
+          <div id="primary-display" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400 truncate text-right w-full pt-1 transition-all">
+            0
+          </div>
+        </div>
+
+        <!-- Scientific Extension Panel -->
+        <div id="scientific-panel" class="hidden grid grid-cols-4 gap-1.5 sm:gap-2 pt-1 border-b border-zinc-200/60 dark:border-zinc-800/60 pb-2.5">
+          <button data-action="func" data-val="sin" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">sin</button>
+          <button data-action="func" data-val="cos" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">cos</button>
+          <button data-action="func" data-val="tan" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">tan</button>
+          <button data-action="func" data-val="sqrt" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">√x</button>
+          
+          <button data-action="func" data-val="square" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">x²</button>
+          <button data-action="operator" data-val="^" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">xʸ</button>
+          <button data-action="func" data-val="log" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">log</button>
+          <button data-action="func" data-val="ln" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">ln</button>
+
+          <button data-action="func" data-val="pi" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">π</button>
+          <button data-action="func" data-val="e" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">e</button>
+          <button data-action="func" data-val="factorial" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">n!</button>
+          <button data-action="func" data-val="reciprocal" class="calc-btn btn-func py-2 rounded-lg sm:rounded-xl text-xs font-bold">1/x</button>
+        </div>
+
+        <!-- Keypad Matrix Grid -->
+        <div id="keypad-matrix" class="space-y-1.5 sm:space-y-2.5 w-full">
+          
+          <!-- Row 0: Memory Buttons -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs font-bold">
+            <button data-action="mc" class="calc-btn btn-func py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-zinc-500">MC</button>
+            <button data-action="mr" class="calc-btn btn-func py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-zinc-500">MR</button>
+            <button data-action="m-plus" class="calc-btn btn-func py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-zinc-500">M+</button>
+            <button data-action="m-minus" class="calc-btn btn-func py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-zinc-500">M-</button>
+          </div>
+
+          <!-- Row 1: Clear & Delete & Division -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="clear" class="calc-btn btn-danger rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base">C</button>
+            <button data-action="clear-entry" class="calc-btn btn-func rounded-xl sm:rounded-2xl font-bold text-xs sm:text-base">CE</button>
+            <button data-action="backspace" class="calc-btn btn-func rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base">
+              <i data-lucide="delete" class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none"></i>
+            </button>
+            <button data-action="operator" data-val="÷" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">÷</button>
+          </div>
+
+          <!-- Row 2: 7 8 9 Multiplication -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="7" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">7</button>
+            <button data-action="digit" data-val="8" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">8</button>
+            <button data-action="digit" data-val="9" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">9</button>
+            <button data-action="operator" data-val="×" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">×</button>
+          </div>
+
+          <!-- Row 3: 4 5 6 Subtraction -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="4" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">4</button>
+            <button data-action="digit" data-val="5" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">5</button>
+            <button data-action="digit" data-val="6" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">6</button>
+            <button data-action="operator" data-val="-" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">-</button>
+          </div>
+
+          <!-- Row 4: 1 2 3 Addition -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="1" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">1</button>
+            <button data-action="digit" data-val="2" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">2</button>
+            <button data-action="digit" data-val="3" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">3</button>
+            <button data-action="operator" data-val="+" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">+</button>
+          </div>
+
+          <!-- Row 5: ± 0 . Equals -->
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="toggle-sign" class="calc-btn btn-func rounded-xl sm:rounded-2xl text-sm sm:text-lg font-bold">±</button>
+            <button data-action="digit" data-val="0" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">0</button>
+            <button data-action="digit" data-val="." class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">.</button>
+            <button data-action="equals" class="calc-btn btn-equals rounded-xl sm:rounded-2xl text-lg sm:text-2xl font-bold">=</button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Calculation History Slide-over Drawer -->
+      <div id="history-drawer" class="hidden absolute inset-0 z-30 glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between animate-fade-in border border-emerald-500/40 w-full">
+        <div class="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-2.5">
+          <div class="flex items-center gap-2 font-bold text-sm sm:text-base text-zinc-800 dark:text-white">
+            <i data-lucide="history" class="w-4 h-4 text-emerald-500"></i>
+            <span>سجل الحسابات السابقة</span>
+          </div>
+          <button id="close-history-btn" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-200/60 dark:bg-zinc-800/60 flex items-center justify-center text-zinc-500 hover:text-rose-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="history-list" class="flex-grow overflow-y-auto my-2.5 space-y-2 max-h-[350px] pr-1">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <div id="history-empty" class="text-center py-8 space-y-2 text-zinc-400">
+          <i data-lucide="clock" class="w-7 h-7 mx-auto opacity-50"></i>
+          <p class="text-xs font-semibold">لا يوجد عمليات حسابية سابقة بعد</p>
+        </div>
+
+        <button id="clear-history-btn" class="w-full py-2 sm:py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 font-bold text-xs hover:bg-rose-100 transition-colors flex items-center justify-center gap-1.5">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          مسح السجل بالكامل
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-3 text-center text-[11px] sm:text-xs text-zinc-400 dark:text-zinc-500 border-t border-zinc-200/40 dark:border-zinc-800/40 w-full">
+    <p>حاسبتي الذكية &copy; 2026 | متجاوبة بالكامل لجميع الشاشات</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>

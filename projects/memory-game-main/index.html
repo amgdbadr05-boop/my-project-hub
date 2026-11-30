@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة الذاكرة | Memory Card Game</title>
+  <!-- Google Fonts: Outfit & Readex Pro for Arabic & English elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Animated Elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="title-wrapper">
+        <span class="logo-icon">🧠</span>
+        <h1>لعبة الذاكرة <span class="badge">العصرية</span></h1>
+      </div>
+      <p class="subtitle">اختبر ذكاءك وسرعة ذاكرتك بالطريقة الأكثر إثارة!</p>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-card glass-panel">
+      <div class="control-group">
+        <label for="difficulty-select">
+          <span>🎮 المستوى:</span>
+        </label>
+        <select id="difficulty-select" class="custom-select">
+          <option value="easy">سهل (3×4 - 6 أزواج)</option>
+          <option value="medium" selected>متوسط (4×4 - 8 أزواج)</option>
+          <option value="hard">صعب (4×6 - 12 زوج)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="theme-select">
+          <span>🎨 الثيم:</span>
+        </label>
+        <select id="theme-select" class="custom-select">
+          <option value="animals">🦁 حيوانات (Animals)</option>
+          <option value="space">🚀 فضاء (Space)</option>
+          <option value="food">🍕 طعام (Food)</option>
+          <option value="fantasy">🎮 ألعاب وخيال (Fantasy)</option>
+        </select>
+      </div>
+
+      <div class="control-actions">
+        <button id="sound-btn" class="btn btn-icon" title="كتم/تشغيل الصوت">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="restart-btn" class="btn btn-primary">
+          <span class="btn-icon-inside">🔄</span> إعادة اللعب
+        </button>
+      </div>
+    </div>
+
+    <!-- Scoreboard Dashboard -->
+    <div class="scoreboard glass-panel">
+      <div class="score-box">
+        <div class="score-label">
+          <span class="box-icon">⏱️</span> الوقت
+        </div>
+        <div class="score-value" id="timer-display">00:00</div>
+      </div>
+
+      <div class="score-box">
+        <div class="score-label">
+          <span class="box-icon">🎯</span> الحركات
+        </div>
+        <div class="score-value" id="moves-display">0</div>
+      </div>
+
+      <div class="score-box">
+        <div class="score-label">
+          <span class="box-icon">🔥</span> السلسلة
+        </div>
+        <div class="score-value streak-val" id="streak-display">0x</div>
+      </div>
+
+      <div class="score-box">
+        <div class="score-label">
+          <span class="box-icon">🏆</span> أفضل وقت
+        </div>
+        <div class="score-value highlight" id="best-score-display">--:--</div>
+      </div>
+
+      <div class="score-box stars-box">
+        <div class="score-label">
+          <span class="box-icon">⭐</span> التقييم
+        </div>
+        <div class="stars-rating" id="stars-display">
+          <span class="star active">★</span>
+          <span class="star active">★</span>
+          <span class="star active">★</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <main class="game-board-container">
+      <div id="game-board" class="game-board grid-medium"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>تم التطوير بـ ❤️ باستخدام HTML, CSS & JavaScript</p>
+    </footer>
+  </div>
+
+  <!-- Win Modal Popup -->
+  <div id="win-modal" class="modal-overlay hidden">
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="modal-card glass-panel-modal">
+      <div class="win-header">
+        <div class="trophy-bounce">🏆</div>
+        <h2>مبروك! إنجاز رائع! 🎉</h2>
+        <p class="win-subtitle">لقد أنشطت ذاكرتك وطابقت جميع البطاقات بنجاح!</p>
+      </div>
+
+      <div id="new-record-badge" class="new-record-tag hidden">✨ قياسي جديد! ✨</div>
+
+      <div class="win-stats-grid">
+        <div class="win-stat-item">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-title">الوقت المستغرق</span>
+          <span class="stat-value" id="modal-time">00:45</span>
+        </div>
+        <div class="win-stat-item">
+          <span class="stat-icon">🎯</span>
+          <span class="stat-title">عدد الحركات</span>
+          <span class="stat-value" id="modal-moves">14</span>
+        </div>
+        <div class="win-stat-item">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-title">التقييم</span>
+          <div class="stat-value stars-modal" id="modal-stars">★★★</div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="modal-restart-btn" class="btn btn-primary btn-large">
+          <span>🎮 اللعب مرة أخرى</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

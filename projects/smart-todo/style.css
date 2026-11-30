@@ -1,0 +1,1068 @@
+/* ==========================================================================
+   تطبيق قائمة المهام الذكية - Smart To-Do List Design System & Styles
+   تصميم متجاوب بالكامل مع كافة أنواع ومقاسات الأجهزة (Fully Responsive)
+   ========================================================================== */
+
+/* 1. متغيرات الألوان والتصميم (CSS Custom Properties)
+   ========================================================================== */
+:root {
+    /* Color Palette - Dark Theme (Default) */
+    --bg-main: #0f172a;
+    --bg-card: rgba(30, 41, 59, 0.8);
+    --bg-card-hover: rgba(30, 41, 59, 0.95);
+    --bg-input: rgba(15, 23, 42, 0.65);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --border-focus: #6366f1;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    --primary-hover: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --accent-glow: rgba(99, 102, 241, 0.35);
+
+    --success-color: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.15);
+    --danger-color: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.15);
+    --warning-color: #f59e0b;
+
+    /* Categories Colors */
+    --cat-work: #3b82f6;
+    --cat-personal: #ec4899;
+    --cat-study: #8b5cf6;
+    --cat-health: #10b981;
+    --cat-shopping: #f59e0b;
+
+    /* Priorities Colors */
+    --prio-high: #ef4444;
+    --prio-medium: #f59e0b;
+    --prio-low: #10b981;
+
+    /* UI Dimensions & Shadows */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+    
+    --shadow-main: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.1);
+    --glass-backdrop: blur(16px);
+    
+    --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+    --font-en: 'Outfit', system-ui, -apple-system, sans-serif;
+
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Variables Switch */
+body.light-theme {
+    --bg-main: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.88);
+    --bg-card-hover: rgba(255, 255, 255, 0.98);
+    --bg-input: #ffffff;
+    --border-color: rgba(203, 213, 225, 0.85);
+    --border-focus: #4f46e5;
+
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #94a3b8;
+
+    --shadow-main: 0 20px 35px -10px rgba(0, 0, 0, 0.08), 0 0 20px rgba(99, 102, 241, 0.08);
+}
+
+/* 2. التنسيقات العامة والأساسية (Global Reset & Fluid Typography)
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-ar);
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    /* Fluid font-size for ultimate scaling */
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    min-height: 100dvh; /* Support dynamic viewport height on mobile */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(10px, 3vw, 30px);
+    padding-bottom: calc(clamp(10px, 3vw, 30px) + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+    position: relative;
+    transition: background-color var(--transition-normal);
+}
+
+/* Dynamic Background Glow Spheres */
+.background-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.glow-sphere {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.4;
+    animation: floatGlow 12s infinite alternate cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+.sphere-1 {
+    width: min(350px, 70vw);
+    height: min(350px, 70vw);
+    background: #6366f1;
+    top: -80px;
+    right: -80px;
+}
+
+.sphere-2 {
+    width: min(300px, 60vw);
+    height: min(300px, 60vw);
+    background: #a855f7;
+    bottom: -60px;
+    left: -60px;
+    animation-delay: -4s;
+}
+
+.sphere-3 {
+    width: min(250px, 50vw);
+    height: min(250px, 50vw);
+    background: #06b6d4;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.2;
+    animation-delay: -8s;
+}
+
+@keyframes floatGlow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(25px, 35px) scale(1.1); }
+}
+
+/* 3. حاوية التطبيق الهيكلية (Fluid App Container)
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2.5vw, 22px);
+    z-index: 1;
+}
+
+/* Header Styling */
+.app-header {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: clamp(16px, 3vw, 26px);
+    box-shadow: var(--shadow-main);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: clamp(40px, 8vw, 50px);
+    height: clamp(40px, 8vw, 50px);
+    background: var(--primary-gradient);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    box-shadow: 0 8px 16px var(--accent-glow);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.logo-area:hover .logo-icon {
+    transform: rotate(-8deg) scale(1.05);
+}
+
+.logo-text h1 {
+    font-size: clamp(1.25rem, 3.5vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--text-main) 30%, var(--text-muted) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-text .subtitle {
+    font-family: var(--font-en);
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    width: clamp(38px, 7vw, 44px);
+    height: clamp(38px, 7vw, 44px);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    touch-action: manipulation;
+}
+
+.icon-btn:hover {
+    background: var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* Date & Progress Section */
+.date-progress-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.date-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: clamp(0.8rem, 2.2vw, 0.9rem);
+    font-weight: 500;
+}
+
+.date-badge i {
+    color: #8b5cf6;
+}
+
+.overall-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+#progress-percent {
+    color: #6366f1;
+    font-family: var(--font-en);
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--bg-input);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease-in-out;
+}
+
+/* 4. البطاقة الرئيسية والمدخلات (Main Card & Inputs)
+   ========================================================================== */
+.main-card {
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-main);
+    padding: clamp(16px, 3vw, 26px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(16px, 2.5vw, 24px);
+}
+
+.task-input-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-wrapper {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-icon {
+    position: absolute;
+    right: 16px;
+    color: var(--text-dim);
+    font-size: 1rem;
+    pointer-events: none;
+    transition: color var(--transition-fast);
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 44px 12px 40px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-size: clamp(0.9rem, 2.3vw, 1rem);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.input-wrapper input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.input-wrapper input:focus + .input-icon {
+    color: var(--border-focus);
+}
+
+.clear-input-btn {
+    position: absolute;
+    left: 10px;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: color var(--transition-fast);
+}
+
+.clear-input-btn:hover {
+    color: var(--danger-color);
+}
+
+.btn {
+    padding: 0 clamp(16px, 3vw, 24px);
+    min-height: 48px;
+    border-radius: var(--radius-md);
+    border: none;
+    font-size: clamp(0.88rem, 2.2vw, 0.96rem);
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    touch-action: manipulation;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--accent-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Task Meta Options */
+.input-options-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: var(--bg-input);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    flex: 1;
+    min-width: 130px;
+}
+
+.option-item label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.option-item select {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    font-size: 0.84rem;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.option-item select option {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* 5. الفلاتر والتحكم (Filters & Search)
+   ========================================================================== */
+.controls-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+}
+
+.search-filter-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 0.88rem;
+}
+
+.search-box input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 36px 8px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-size: 0.86rem;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.search-box input:focus {
+    border-color: var(--border-focus);
+}
+
+.filter-tabs {
+    display: flex;
+    background: var(--bg-input);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    width: auto;
+    overflow-x: auto;
+}
+
+.filter-btn {
+    padding: 7px 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: clamp(0.78rem, 2vw, 0.84rem);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    touch-action: manipulation;
+}
+
+.filter-btn:hover {
+    color: var(--text-main);
+}
+
+.filter-btn.active {
+    background: var(--primary-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 10px var(--accent-glow);
+}
+
+.secondary-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.84rem;
+}
+
+.category-filter-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.category-filter-dropdown select {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    outline: none;
+    cursor: pointer;
+    font-size: 0.82rem;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    touch-action: manipulation;
+    transition: color var(--transition-fast);
+}
+
+.danger-text-btn {
+    color: var(--text-muted);
+}
+
+.danger-text-btn:hover {
+    color: var(--danger-color);
+}
+
+/* 6. قائمة المهام والعناصر (Task List & Responsive Cards)
+   ========================================================================== */
+.task-list-section {
+    min-height: 180px;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: clamp(12px, 2.5vw, 16px);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 14px);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.task-item::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.task-item[data-priority="high"]::before { background-color: var(--prio-high); }
+.task-item[data-priority="medium"]::before { background-color: var(--prio-medium); }
+.task-item[data-priority="low"]::before { background-color: var(--prio-low); }
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Custom Touch-Friendly Checkbox */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    padding: 4px;
+    touch-action: manipulation;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    border: 2px solid var(--text-dim);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.checkbox-container:hover .checkmark {
+    border-color: var(--border-focus);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background: var(--primary-gradient);
+    border-color: transparent;
+    box-shadow: 0 2px 8px var(--accent-glow);
+}
+
+.checkmark i {
+    color: #ffffff;
+    font-size: 0.76rem;
+    transform: scale(0);
+    transition: transform var(--transition-fast);
+}
+
+.checkbox-container input:checked ~ .checkmark i {
+    transform: scale(1);
+}
+
+/* Task Content */
+.task-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.task-text {
+    font-size: clamp(0.9rem, 2.3vw, 0.98rem);
+    font-weight: 500;
+    color: var(--text-main);
+    word-break: break-word;
+    line-height: 1.4;
+    transition: color var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+.task-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+}
+
+.badge {
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.72rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.category-badge[data-cat="work"] { background: rgba(59, 130, 246, 0.15); color: var(--cat-work); }
+.category-badge[data-cat="personal"] { background: rgba(236, 72, 153, 0.15); color: var(--cat-personal); }
+.category-badge[data-cat="study"] { background: rgba(139, 92, 246, 0.15); color: var(--cat-study); }
+.category-badge[data-cat="health"] { background: rgba(16, 185, 129, 0.15); color: var(--cat-health); }
+.category-badge[data-cat="shopping"] { background: rgba(245, 158, 11, 0.15); color: var(--cat-shopping); }
+
+.task-time {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-dim);
+}
+
+/* Completed Task Styles */
+.task-item.completed {
+    opacity: 0.65;
+    background: rgba(15, 23, 42, 0.3);
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* Inline Edit Mode */
+.task-edit-input {
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    font-size: 0.92rem;
+    outline: none;
+}
+
+/* Task Actions (Edit & Delete Buttons) */
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+    transition: all var(--transition-fast);
+}
+
+.edit-btn:hover {
+    background: rgba(99, 102, 241, 0.15);
+    color: #6366f1;
+}
+
+.delete-btn:hover {
+    background: var(--danger-bg);
+    color: var(--danger-color);
+}
+
+/* 7. الحالة الفارغة (Empty State)
+   ========================================================================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(30px, 6vw, 50px) 15px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.empty-illustration {
+    width: clamp(60px, 12vw, 75px);
+    height: clamp(60px, 12vw, 75px);
+    background: var(--bg-input);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    border: 1px dashed var(--border-color);
+}
+
+.empty-state h3 {
+    font-size: clamp(1.05rem, 3vw, 1.25rem);
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: clamp(0.82rem, 2.2vw, 0.9rem);
+    color: var(--text-muted);
+    max-width: 320px;
+}
+
+/* 8. تذييل البطاقة والإشعارات (Footer & Responsive Toast)
+   ========================================================================== */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.storage-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+}
+
+.storage-indicator i {
+    color: var(--success-color);
+}
+
+/* Toast Notification Styles */
+.toast-container {
+    position: fixed;
+    bottom: clamp(16px, 4vw, 28px);
+    left: clamp(16px, 4vw, 28px);
+    right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    width: min(360px, calc(100vw - 32px));
+    background: var(--bg-card);
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    border: 1px solid var(--border-color);
+    border-right: 4px solid #6366f1;
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    animation: toastIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all var(--transition-fast);
+}
+
+.toast.toast-error { border-right-color: var(--danger-color); }
+.toast.toast-success { border-right-color: var(--success-color); }
+.toast.toast-warning { border-right-color: var(--warning-color); }
+
+.toast i { font-size: 1.1rem; flex-shrink: 0; }
+.toast-error i { color: var(--danger-color); }
+.toast-success i { color: var(--success-color); }
+.toast-warning i { color: var(--warning-color); }
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes toastOut {
+    to { opacity: 0; transform: translateY(10px) scale(0.95); }
+}
+
+/* Shake Animation for Input Error */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+.shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+
+/* ==========================================================================
+   9. قواعد الاستجابة التفصيلية للأجهزة المختلفة (Detailed Responsive Breakpoints)
+   ========================================================================== */
+
+/* أجهزة الموبايل الصغيرة جداً (Very Small Mobile Devices < 380px) */
+@media (max-width: 380px) {
+    body {
+        padding: 6px;
+    }
+
+    .app-header, .main-card {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .input-options-row {
+        flex-direction: column;
+    }
+
+    .search-filter-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-tabs {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .filter-btn {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+    }
+
+    .secondary-controls {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toast-container {
+        left: 10px;
+        right: 10px;
+        width: calc(100vw - 20px);
+    }
+}
+
+/* أجهزة الموبايل العادية والعمودية (Standard Mobile Devices 381px - 576px) */
+@media (max-width: 576px) {
+    .header-top {
+        align-items: center;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .search-filter-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-tabs {
+        justify-content: center;
+    }
+
+    .filter-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .card-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* الأجهزة اللوحية والأفقية (Tablets & Foldables 577px - 768px) */
+@media (min-width: 577px) and (max-width: 768px) {
+    .app-container {
+        max-width: 95%;
+    }
+
+    .input-group {
+        flex-direction: row;
+    }
+
+    .btn-primary {
+        width: auto;
+    }
+}
+
+/* الشاشات الكبيرة والمكتبية (Laptops & Desktops > 769px) */
+@media (min-width: 769px) {
+    .app-container {
+        max-width: 700px;
+    }
+}
+
+/* دعم أنماط اللمس والشاشات عالية الدقة (Retina & Touch Tweaks) */
+@media (hover: none) and (pointer: coarse) {
+    /* تكبير أهداف اللمس على الأجهزة المحمولة لتفادي الضغط الخطأ */
+    .icon-btn, .action-btn, .filter-btn, .clear-input-btn {
+        min-height: 40px;
+    }
+}

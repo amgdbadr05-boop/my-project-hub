@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth overflow-x-hidden w-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>حاسبتي الذكية | متجاوبة 100% (Single File Component)</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root { var(--font-cairo): 'Cairo', sans-serif; }
+    html, body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; overflow-x: hidden !important; width: 100%; margin: 0; padding: 0; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 20px 40px -15px rgba(16, 185, 129, 0.08);
+    }
+    .dark .glass-card {
+      background: rgba(24, 24, 27, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .dark .glass-nav {
+      background: rgba(18, 18, 20, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.8);
+    }
+    .display-screen {
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.98) 0%, rgba(241, 245, 249, 0.95) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.8);
+    }
+    .dark .display-screen {
+      background: linear-gradient(135deg, rgba(9, 9, 11, 0.98) 0%, rgba(18, 18, 20, 0.95) 100%);
+      border: 1px solid rgba(39, 39, 42, 0.8);
+    }
+    .calc-btn {
+      user-select: none;
+      touch-action: manipulation;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 480px) { .calc-btn { min-height: 52px; } }
+    .calc-btn:hover { transform: translateY(-2px); }
+    .calc-btn:active, .calc-btn.btn-active { transform: translateY(1px) scale(0.95); }
+    .btn-num { background-color: rgba(255, 255, 255, 0.95); color: #18181b; border: 1px solid rgba(228, 228, 231, 0.9); }
+    .dark .btn-num { background-color: rgba(39, 39, 42, 0.9); color: #f4f4f5; border: 1px solid rgba(63, 63, 70, 0.7); }
+    .btn-op { background-color: rgba(236, 253, 245, 0.95); color: #059669; border: 1px solid rgba(167, 243, 208, 0.9); font-weight: 700; }
+    .dark .btn-op { background-color: rgba(6, 78, 59, 0.4); color: #34d399; border: 1px solid rgba(5, 150, 105, 0.5); font-weight: 700; }
+    .btn-func { background-color: rgba(244, 244, 245, 0.95); color: #52525b; border: 1px solid rgba(228, 228, 231, 0.9); }
+    .dark .btn-func { background-color: rgba(24, 24, 27, 0.8); color: #a1a1aa; border: 1px solid rgba(39, 39, 42, 0.9); }
+    .btn-equals { background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); color: #ffffff; box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.5); }
+    .btn-danger { background-color: rgba(254, 242, 242, 0.95); color: #f43f5e; border: 1px solid rgba(254, 205, 205, 0.9); }
+    .dark .btn-danger { background-color: rgba(136, 19, 55, 0.35); color: #fb7185; border: 1px solid rgba(190, 18, 60, 0.5); }
+    .gradient-text { background: linear-gradient(135deg, #10b981 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-bg { background: linear-gradient(135deg, #10b981 0%, #0d9488 100%); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-zinc-100 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 min-h-screen flex flex-col justify-between transition-colors duration-300 relative overflow-x-hidden w-full selection:bg-emerald-500 selection:text-white">
+
+  <div id="toast-container" class="fixed top-4 left-4 z-50 flex flex-col gap-2 max-w-[280px] sm:max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav w-full">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4">
+      <div class="flex items-center space-x-1.5 sm:space-x-2.5 space-x-reverse shrink-0">
+        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl gradient-bg flex items-center justify-center text-white shadow">
+          <i data-lucide="calculator" class="w-4 h-4 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-xl font-black gradient-text leading-tight">حاسبتي الذكية</h1>
+          <p class="hidden sm:block text-[10px] sm:text-xs text-zinc-500 font-medium">متجاوبة 100%</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink">
+        <div class="flex items-center p-0.5 sm:p-1 bg-zinc-200/80 dark:bg-zinc-800/80 rounded-xl sm:rounded-2xl">
+          <button id="mode-standard" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm bg-emerald-600 text-white shadow">عادية</button>
+          <button id="mode-scientific" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm text-zinc-600 dark:text-zinc-400">علمية</button>
+        </div>
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button id="history-toggle-btn" title="سجل الحسابات" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl glass-card flex items-center justify-center shrink-0">
+            <i data-lucide="history" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+          <button id="theme-toggle" title="الوضع المظلم" class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl glass-card flex items-center justify-center shrink-0">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Calculator Container -->
+  <main class="flex-grow flex items-center justify-center p-2.5 sm:p-6 md:p-8 py-4 sm:py-8 w-full max-w-full">
+    <div class="w-full max-w-[440px] mx-auto relative">
+      <div class="glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-3 sm:space-y-4 shadow-2xl relative border border-zinc-200/80 dark:border-zinc-800/80 w-full">
+        
+        <!-- Display -->
+        <div class="display-screen rounded-xl sm:rounded-2xl p-3 sm:p-4 text-left font-mono space-y-1 shadow-inner relative min-h-[95px] sm:min-h-[120px] flex flex-col justify-between overflow-hidden w-full" dir="ltr">
+          <div class="flex items-center justify-between text-[11px] sm:text-xs text-zinc-500 min-h-[20px] w-full">
+            <div class="flex items-center gap-1.5">
+              <span id="memory-badge" class="hidden px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-600 text-[10px] font-bold">M</span>
+              <button id="angle-unit-btn" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600 text-[10px] font-bold">DEG</button>
+            </div>
+            <div id="expression-display" class="truncate max-w-[170px] sm:max-w-[260px] text-right font-sans text-[11px] sm:text-xs text-zinc-400"></div>
+          </div>
+          <div id="primary-display" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-emerald-600 dark:text-emerald-400 truncate text-right w-full pt-1">0</div>
+        </div>
+
+        <!-- Scientific Extension -->
+        <div id="scientific-panel" class="hidden grid grid-cols-4 gap-1.5 sm:gap-2 pt-1 border-b border-zinc-200/60 dark:border-zinc-800/60 pb-2.5">
+          <button data-action="func" data-val="sin" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">sin</button>
+          <button data-action="func" data-val="cos" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">cos</button>
+          <button data-action="func" data-val="tan" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">tan</button>
+          <button data-action="func" data-val="sqrt" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">√x</button>
+          <button data-action="func" data-val="square" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">x²</button>
+          <button data-action="operator" data-val="^" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">xʸ</button>
+          <button data-action="func" data-val="log" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">log</button>
+          <button data-action="func" data-val="ln" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">ln</button>
+          <button data-action="func" data-val="pi" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">π</button>
+          <button data-action="func" data-val="e" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">e</button>
+          <button data-action="func" data-val="factorial" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">n!</button>
+          <button data-action="func" data-val="reciprocal" class="calc-btn btn-func py-2 rounded-lg text-xs font-bold">1/x</button>
+        </div>
+
+        <!-- Keypad Matrix -->
+        <div id="keypad-matrix" class="space-y-1.5 sm:space-y-2.5 w-full">
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs font-bold">
+            <button data-action="mc" class="calc-btn btn-func py-1.5 rounded-lg text-zinc-500">MC</button>
+            <button data-action="mr" class="calc-btn btn-func py-1.5 rounded-lg text-zinc-500">MR</button>
+            <button data-action="m-plus" class="calc-btn btn-func py-1.5 rounded-lg text-zinc-500">M+</button>
+            <button data-action="m-minus" class="calc-btn btn-func py-1.5 rounded-lg text-zinc-500">M-</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="clear" class="calc-btn btn-danger rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base">C</button>
+            <button data-action="clear-entry" class="calc-btn btn-func rounded-xl sm:rounded-2xl font-bold text-xs sm:text-base">CE</button>
+            <button data-action="backspace" class="calc-btn btn-func rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center"><i data-lucide="delete" class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none"></i></button>
+            <button data-action="operator" data-val="÷" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">÷</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="7" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">7</button>
+            <button data-action="digit" data-val="8" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">8</button>
+            <button data-action="digit" data-val="9" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">9</button>
+            <button data-action="operator" data-val="×" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">×</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="4" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">4</button>
+            <button data-action="digit" data-val="5" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">5</button>
+            <button data-action="digit" data-val="6" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">6</button>
+            <button data-action="operator" data-val="-" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">-</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="digit" data-val="1" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">1</button>
+            <button data-action="digit" data-val="2" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">2</button>
+            <button data-action="digit" data-val="3" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">3</button>
+            <button data-action="operator" data-val="+" class="calc-btn btn-op rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">+</button>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <button data-action="toggle-sign" class="calc-btn btn-func rounded-xl sm:rounded-2xl text-sm sm:text-lg font-bold">±</button>
+            <button data-action="digit" data-val="0" class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">0</button>
+            <button data-action="digit" data-val="." class="calc-btn btn-num rounded-xl sm:rounded-2xl text-base sm:text-xl font-bold">.</button>
+            <button data-action="equals" class="calc-btn btn-equals rounded-xl sm:rounded-2xl text-lg sm:text-2xl font-bold">=</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- History Drawer -->
+      <div id="history-drawer" class="hidden absolute inset-0 z-30 glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col justify-between animate-fade-in border border-emerald-500/40 w-full">
+        <div class="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800/60 pb-2.5">
+          <div class="flex items-center gap-2 font-bold text-sm sm:text-base"><i data-lucide="history" class="w-4 h-4 text-emerald-500"></i><span>سجل الحسابات</span></div>
+          <button id="close-history-btn" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-zinc-200 dark:bg-zinc-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="history-list" class="flex-grow overflow-y-auto my-2.5 space-y-2 max-h-[350px]"></div>
+        <div id="history-empty" class="text-center py-8 space-y-2 text-zinc-400">
+          <i data-lucide="clock" class="w-7 h-7 mx-auto opacity-50"></i>
+          <p class="text-xs font-semibold">لا يوجد عمليات سابقة</p>
+        </div>
+        <button id="clear-history-btn" class="w-full py-2 sm:py-2.5 rounded-xl bg-rose-50 text-rose-600 font-bold text-xs">مسح السجل</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-3 text-center text-[11px] sm:text-xs text-zinc-400 border-t border-zinc-200/40 dark:border-zinc-800/40 w-full">
+    <p>حاسبتي الذكية &copy; 2026</p>
+  </footer>
+
+  <script>
+    class CalculatorEngine {
+      constructor() {
+        this.expression = '';
+        this.currentValue = '0';
+        this.memoryValue = 0;
+        this.isScientific = false;
+        this.isRad = false;
+        this.shouldResetInput = false;
+        this.history = JSON.parse(localStorage.getItem('calc_history') || '[]');
+        this.initUI();
+        this.bindEvents();
+        this.bindKeyboard();
+        this.updateDisplay();
+        this.renderHistory();
+      }
+
+      initUI() {
+        if (window.lucide) lucide.createIcons();
+        const isDark = localStorage.getItem('color-theme') === 'dark';
+        if (isDark) document.documentElement.classList.add('dark');
+      }
+
+      updateDisplay() {
+        const primary = document.getElementById('primary-display');
+        const formatted = this.formatDisplayNumber(this.currentValue);
+        primary.innerText = formatted;
+        document.getElementById('expression-display').innerText = this.expression;
+        const memoryBadge = document.getElementById('memory-badge');
+        if (this.memoryValue !== 0) {
+          memoryBadge.classList.remove('hidden');
+          memoryBadge.innerText = 'M (' + this.memoryValue + ')';
+        } else {
+          memoryBadge.classList.add('hidden');
+        }
+        document.getElementById('angle-unit-btn').innerText = this.isRad ? 'RAD' : 'DEG';
+      }
+
+      formatDisplayNumber(valStr) {
+        if (!valStr && valStr !== '0') return '0';
+        if (valStr === 'Error') return 'خطأ حسابي';
+        const parts = valStr.split('.');
+        let intPart = parts[0];
+        const decPart = parts.length > 1 ? '.' + parts[1] : '';
+        if (!isNaN(intPart) && Math.abs(parseFloat(intPart)) < 1e12) {
+          intPart = new Intl.NumberFormat('en-US').format(parseFloat(intPart));
+        }
+        return intPart + decPart;
+      }
+
+      appendDigit(digit) {
+        if (this.shouldResetInput) { this.currentValue = ''; this.shouldResetInput = false; }
+        if (this.currentValue === '0' && digit !== '.') this.currentValue = digit;
+        else if (digit === '.') {
+          if (!this.currentValue.includes('.')) this.currentValue = (this.currentValue || '0') + '.';
+        } else {
+          if (this.currentValue.length < 16) this.currentValue += digit;
+        }
+        this.updateDisplay();
+      }
+
+      appendOperator(op) {
+        if (this.currentValue === 'Error') return;
+        this.shouldResetInput = false;
+        const lastChar = this.expression.trim().slice(-1);
+        if (['+', '-', '×', '÷', '^'].includes(lastChar) && this.currentValue === '') {
+          this.expression = this.expression.trim().slice(0, -1) + ' ' + op + ' ';
+        } else {
+          this.expression += (this.expression ? ' ' : '') + (this.currentValue || '0') + ' ' + op + ' ';
+        }
+        this.currentValue = '0';
+        this.updateDisplay();
+      }
+
+      appendFunction(funcName) {
+        const val = parseFloat(this.currentValue) || 0;
+        let res = 0;
+        switch (funcName) {
+          case 'sqrt': if (val < 0) return this.setError(); res = Math.sqrt(val); break;
+          case 'square': res = Math.pow(val, 2); break;
+          case 'reciprocal': if (val === 0) return this.setError(); res = 1 / val; break;
+          case 'sin': res = this.isRad ? Math.sin(val) : Math.sin(val * (Math.PI / 180)); break;
+          case 'cos': res = this.isRad ? Math.cos(val) : Math.cos(val * (Math.PI / 180)); break;
+          case 'tan': res = this.isRad ? Math.tan(val) : Math.tan(val * (Math.PI / 180)); break;
+          case 'log': if (val <= 0) return this.setError(); res = Math.log10(val); break;
+          case 'ln': if (val <= 0) return this.setError(); res = Math.log(val); break;
+          case 'pi': this.currentValue = Math.PI.toString(); this.updateDisplay(); return;
+          case 'e': this.currentValue = Math.E.toString(); this.updateDisplay(); return;
+          case 'factorial':
+            if (val < 0) return this.setError();
+            res = 1; for (let i = 2; i <= val; i++) res *= i;
+            break;
+        }
+        this.currentValue = Number(res.toFixed(10)).toString();
+        this.shouldResetInput = true;
+        this.updateDisplay();
+      }
+
+      setError() { this.currentValue = 'Error'; this.updateDisplay(); }
+
+      calculateResult() {
+        if (this.currentValue === 'Error') return;
+        let fullExpr = this.expression + (this.shouldResetInput ? '' : this.currentValue);
+        if (!fullExpr.trim()) return;
+        try {
+          let evalExpr = fullExpr.replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
+          let rawResult = Function(`'use strict'; return (${evalExpr})`)();
+          if (!isFinite(rawResult) || isNaN(rawResult)) {
+            this.currentValue = 'Error';
+          } else {
+            let resStr = Number(parseFloat(rawResult).toFixed(10)).toString();
+            this.addHistory(fullExpr, resStr);
+            this.expression = fullExpr + ' =';
+            this.currentValue = resStr;
+            this.shouldResetInput = true;
+          }
+        } catch(e) { this.currentValue = 'Error'; }
+        this.updateDisplay();
+      }
+
+      backspace() {
+        if (this.shouldResetInput || this.currentValue === 'Error') {
+          this.currentValue = '0';
+          this.shouldResetInput = false;
+        } else if (this.currentValue.length > 1) {
+          this.currentValue = this.currentValue.slice(0, -1);
+        } else { this.currentValue = '0'; }
+        this.updateDisplay();
+      }
+
+      clearAll() { this.expression = ''; this.currentValue = '0'; this.shouldResetInput = false; this.updateDisplay(); }
+
+      addHistory(expr, result) {
+        this.history.unshift({ expression: expr, result });
+        if (this.history.length > 20) this.history.pop();
+        localStorage.setItem('calc_history', JSON.stringify(this.history));
+        this.renderHistory();
+      }
+
+      renderHistory() {
+        const historyList = document.getElementById('history-list');
+        const emptyState = document.getElementById('history-empty');
+        if (!historyList) return;
+        if (this.history.length === 0) {
+          if (emptyState) emptyState.classList.remove('hidden');
+          historyList.innerHTML = '';
+          return;
+        }
+        if (emptyState) emptyState.classList.add('hidden');
+        historyList.innerHTML = this.history.map(item => `
+          <div data-res="${item.result}" class="history-item p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-900 cursor-pointer font-mono text-left" dir="ltr">
+            <div class="text-xs text-zinc-400">${item.expression} =</div>
+            <div class="text-base font-bold text-emerald-500">${item.result}</div>
+          </div>
+        `).join('');
+        historyList.querySelectorAll('.history-item').forEach(el => {
+          el.addEventListener('click', () => {
+            this.currentValue = el.getAttribute('data-res');
+            this.shouldResetInput = true;
+            this.updateDisplay();
+          });
+        });
+      }
+
+      bindKeyboard() {
+        document.addEventListener('keydown', (e) => {
+          if (e.key >= '0' && e.key <= '9') this.appendDigit(e.key);
+          else if (e.key === '.') this.appendDigit('.');
+          else if (e.key === '+') this.appendOperator('+');
+          else if (e.key === '-') this.appendOperator('-');
+          else if (e.key === '*') this.appendOperator('×');
+          else if (e.key === '/') { e.preventDefault(); this.appendOperator('÷'); }
+          else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); this.calculateResult(); }
+          else if (e.key === 'Backspace') this.backspace();
+          else if (e.key === 'Escape') this.clearAll();
+        });
+      }
+
+      bindEvents() {
+        document.getElementById('mode-standard').addEventListener('click', () => {
+          document.getElementById('scientific-panel').classList.add('hidden');
+        });
+        document.getElementById('mode-scientific').addEventListener('click', () => {
+          document.getElementById('scientific-panel').classList.remove('hidden');
+        });
+        document.getElementById('history-toggle-btn').addEventListener('click', () => {
+          document.getElementById('history-drawer').classList.toggle('hidden');
+        });
+        document.getElementById('close-history-btn').addEventListener('click', () => {
+          document.getElementById('history-drawer').classList.add('hidden');
+        });
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+          this.history = []; localStorage.removeItem('calc_history'); this.renderHistory();
+        });
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+          document.documentElement.classList.toggle('dark');
+        });
+        document.getElementById('keypad-matrix').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const val = btn.getAttribute('data-val');
+          if (action === 'digit') this.appendDigit(val);
+          else if (action === 'operator') this.appendOperator(val);
+          else if (action === 'func') this.appendFunction(val);
+          else if (action === 'equals') this.calculateResult();
+          else if (action === 'clear') this.clearAll();
+          else if (action === 'clear-entry') this.currentValue = '0', this.updateDisplay();
+          else if (action === 'backspace') this.backspace();
+          else if (action === 'mc') this.memoryValue = 0, this.updateDisplay();
+          else if (action === 'mr') this.currentValue = this.memoryValue.toString(), this.shouldResetInput = true, this.updateDisplay();
+          else if (action === 'm-plus') this.memoryValue += parseFloat(this.currentValue)||0, this.shouldResetInput = true, this.updateDisplay();
+          else if (action === 'm-minus') this.memoryValue -= parseFloat(this.currentValue)||0, this.shouldResetInput = true, this.updateDisplay();
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => new CalculatorEngine());
+  </script>
+</body>
+</html>

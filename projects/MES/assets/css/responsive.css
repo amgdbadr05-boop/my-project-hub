@@ -1,0 +1,304 @@
+@media (max-width:1400px){
+
+    .hero{
+        gap:40px;
+    }
+
+    .hero h1{
+        font-size:3.5rem;
+    }
+}
+
+@media (max-width:1100px){
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding-top:40px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .hero-card{
+        margin-top:30px;
+    }
+
+    .stats{
+        justify-content:space-around;
+    }
+
+    .cta{
+        padding:50px 30px;
+    }
+}
+
+@media (max-width:768px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    .hero{
+        width:92%;
+        min-height:auto;
+        gap:30px;
+    }
+
+    .hero h1{
+        font-size:2.4rem;
+    }
+
+    .hero p{
+        font-size:.95rem;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .status-card{
+        padding:25px;
+    }
+
+    .stats{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .section-title h2{
+        font-size:2rem;
+    }
+
+    .cta h2{
+        font-size:1.8rem;
+    }
+
+    .cta{
+        width:92%;
+        padding:40px 20px;
+    }
+
+    .orb-1{
+        width:200px;
+        height:200px;
+    }
+
+    .orb-2{
+        width:180px;
+        height:180px;
+    }
+
+    .orb-3{
+        width:150px;
+        height:150px;
+    }
+}
+
+@media (max-width:480px){
+
+    .hero h1{
+        font-size:1.9rem;
+    }
+
+    .section-title h2{
+        font-size:1.6rem;
+    }
+
+    .logo{
+        font-size:.9rem;
+    }
+
+    nav a{
+        font-size:.8rem;
+        padding:7px 10px;
+    }
+
+    .theme-btn{
+        height:42px;
+        font-size:.85rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .footer{
+        padding:20px;
+    }
+}
+
+
+
+/* =====================================================
+   UNIVERSAL MOBILE FIXES
+   320px - 480px
+===================================================== */
+
+@media screen and (max-width: 480px){
+
+    /* منع ظهور شريط أفقي */
+    html,
+    body{
+        width:100%;
+        overflow-x:hidden;
+    }
+
+    *{
+        max-width:100%;
+        box-sizing:border-box;
+    }
+
+    /* العناوين */
+    h1{
+        font-size:clamp(1.8rem,6vw,2.5rem)!important;
+        line-height:1.3;
+    }
+
+    h2{
+        font-size:clamp(1.5rem,5vw,2rem)!important;
+    }
+
+    h3{
+        font-size:clamp(1.2rem,4vw,1.5rem)!important;
+    }
+
+    p{
+        font-size:0.95rem;
+    }
+
+    /* الصور */
+    img{
+        width:100%;
+        height:auto;
+        display:block;
+    }
+
+    /* الحاويات */
+    .container,
+    .wrapper,
+    .content,
+    .section{
+        width:100%!important;
+        padding:15px!important;
+        margin:0!important;
+    }
+
+    /* جميع الـ grids */
+    .grid,
+    .cards,
+    .card-container,
+    .content-grid{
+        display:grid!important;
+        grid-template-columns:1fr!important;
+        gap:20px!important;
+    }
+
+    /* جميع الـ flex */
+    .flex,
+    .row,
+    .hero,
+    .hero-content{
+        flex-direction:column!important;
+        align-items:center!important;
+        text-align:center!important;
+    }
+
+    /* الكروت */
+    .card{
+        width:100%!important;
+        min-width:unset!important;
+    }
+
+    /* الفورم */
+    form,
+    .form-container,
+    .glass-box{
+        width:100%!important;
+        padding:20px!important;
+    }
+
+    input,
+    select,
+    textarea,
+    button{
+        width:100%!important;
+    }
+
+    /* الجداول */
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    /* الهيدر */
+    .hero-section,
+    .page-header{
+        padding:40px 20px!important;
+    }
+
+    .hero-section h1,
+    .page-header h1{
+        font-size:2rem!important;
+    }
+}
+
+
+/* =====================================================
+   EXTRA SMALL DEVICES
+===================================================== */
+
+@media screen and (max-width:360px){
+
+    body{
+        font-size:14px;
+    }
+
+    .card{
+        padding:15px!important;
+    }
+
+    .hero-section h1,
+    .page-header h1{
+        font-size:1.7rem!important;
+    }
+
+    .navbar,
+    nav{
+        flex-direction:column!important;
+        gap:10px!important;
+    }
+}
+
+
+/* =====================================================
+   FIX GRID OVERFLOW
+===================================================== */
+
+.content-grid,
+.cards,
+.card-grid,
+.products-grid{
+    grid-template-columns:
+        repeat(auto-fit,minmax(min(100%,250px),1fr));
+}
+
+
+/* =====================================================
+   IMAGES
+===================================================== */
+
+img,
+video,
+iframe{
+    max-width:100%;
+    height:auto;
+}

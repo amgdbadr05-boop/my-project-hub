@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Double-Entry Accounting Management dashboard">
+  <title>Ledgerly | Accounting Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Ledgerly home">
+        <span class="brand-mark">L</span>
+        <span class="brand-name">ledgerly<span>.</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-view="transactions"><span class="nav-icon">⇄</span>Transactions</button>
+        <button class="nav-item" data-view="new"><span class="nav-icon">＋</span>New transaction</button>
+      </nav>
+
+      <div class="sidebar-label sidebar-label-lower">PREFERENCES</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help-icon">?</div>
+        <div>
+          <strong>Need a hand?</strong>
+          <span>Manage your ledger with ease.</span>
+        </div>
+      </div>
+      <div class="sidebar-footer">DOUBLE-ENTRY ACCOUNTING</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="status-dot"></span><span class="topbar-status">Local workspace</span>
+          <div class="avatar">A</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1>Good day<span class="heading-period">.</span></h1>
+              <p class="subheading">Here’s what’s happening with your ledger.</p>
+            </div>
+            <button class="btn btn-primary" data-action="new">＋ New transaction</button>
+          </div>
+
+          <div class="notice notice-info" id="workspaceNotice">
+            <span class="notice-icon">i</span>
+            <span>Five sample transactions are included for demonstration. You can edit or delete them and add your own records.</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Total transactions</span><span class="stat-icon blue">⇄</span></div>
+              <div class="stat-value" id="stat-count">0</div>
+              <div class="stat-foot">All recorded journal entries</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Total debit</span><span class="stat-icon violet">↙</span></div>
+              <div class="stat-value" id="stat-debit">$0.00</div>
+              <div class="stat-foot">Sum of debit entries</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Total credit</span><span class="stat-icon green">↗</span></div>
+              <div class="stat-value" id="stat-credit">$0.00</div>
+              <div class="stat-foot">Sum of credit entries</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Total transaction value</span><span class="stat-icon amber">$</span></div>
+              <div class="stat-value" id="stat-value">$0.00</div>
+              <div class="stat-foot">Sum of recorded transaction amounts</div>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div><h2>Recent transactions</h2><p>Your latest journal entries will appear here.</p></div>
+              <button class="btn btn-ghost btn-small" data-view="transactions">View all <span>→</span></button>
+            </div>
+            <div id="dashboardTable"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-transactions">
+          <div class="page-heading">
+            <div><p class="eyebrow">LEDGER</p><h1>Transactions<span class="heading-period">.</span></h1><p class="subheading">Create, review, edit and manage your journal entries.</p></div>
+            <button class="btn btn-primary" data-action="new">＋ New transaction</button>
+          </div>
+          <section class="panel">
+            <div class="toolbar">
+              <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search descriptions..." aria-label="Search descriptions"></div>
+              <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+              <button class="btn btn-ghost btn-small" id="refreshBtn">↻ Refresh</button>
+            </div>
+            <div id="transactionsTable"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-new">
+          <div class="page-heading">
+            <div><p class="eyebrow" id="formEyebrow">JOURNAL ENTRY</p><h1 id="formTitle">New transaction<span class="heading-period">.</span></h1><p class="subheading">Enter the debit and credit details for this transaction.</p></div>
+          </div>
+          <section class="form-panel">
+            <div class="form-section-title"><span class="step-number">01</span><div><h2>Transaction details</h2><p>Provide the basic information for this journal entry.</p></div></div>
+            <form id="transactionForm" novalidate>
+              <input type="hidden" id="editingId">
+              <div class="form-grid">
+                <label class="field field-full"><span>Description <b>*</b></span><input id="description" type="text" maxlength="120" placeholder="e.g. Monthly office rent" required></label>
+                <label class="field"><span>Date <b>*</b></span><input id="date" type="date" required></label>
+                <label class="field"><span>Category <b>*</b></span><input id="category" type="text" list="categoryOptions" placeholder="e.g. Expenses" required><datalist id="categoryOptions"><option value="Income"><option value="Expenses"><option value="Assets"><option value="Liabilities"><option value="Equity"></datalist></label>
+              </div>
+              <div class="form-section-title form-section-spaced"><span class="step-number">02</span><div><h2>Double-entry accounts</h2><p>Every transaction must have different debit and credit accounts.</p></div></div>
+              <div class="account-grid">
+                <label class="field account-field"><span><i class="account-dot debit-dot"></i> Debit account <b>*</b></span><input id="debitAccount" type="text" placeholder="e.g. Office Expenses" required><small>Account to be debited</small></label>
+                <div class="entry-arrow">⇄</div>
+                <label class="field account-field"><span><i class="account-dot credit-dot"></i> Credit account <b>*</b></span><input id="creditAccount" type="text" placeholder="e.g. Cash" required><small>Account to be credited</small></label>
+              </div>
+              <div class="form-section-title form-section-spaced"><span class="step-number">03</span><div><h2>Transaction amount</h2><p>Enter a positive amount for both sides of the entry.</p></div></div>
+              <label class="field amount-field"><span>Amount <b>*</b></span><div class="amount-input"><span>$</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></label>
+              <div class="balance-note"><span>✓</span><div><strong>Balanced entry</strong><small>The debit and credit sides will use the same amount.</small></div></div>
+              <div class="form-actions"><button type="button" class="btn btn-ghost" id="cancelForm">Cancel</button><button type="submit" class="btn btn-primary" id="saveButton">Save transaction <span>→</span></button></div>
+            </form>
+          </section>
+        </section>
+
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings<span class="heading-period">.</span></h1><p class="subheading">Project information and local workspace configuration.</p></div></div>
+          <section class="panel settings-panel">
+            <h2>Project information</h2>
+            <div class="settings-row"><span>Application</span><strong>Double-Entry Accounting Management</strong></div>
+            <div class="settings-row"><span>Technology</span><strong>HTML · CSS · Vanilla JS</strong></div>
+            <div class="settings-row"><span>Storage</span><strong>Browser localStorage</strong></div>
+            <div class="settings-row"><span>Workspace status</span><strong><span class="inline-dot"></span> Front-end demo</strong></div>
+            <div class="settings-warning"><strong>Important storage notice</strong><p>Records are stored in this browser only and persist across reloads. Clearing site data removes them. Do not enter confidential financial information.</p></div>
+            <div class="settings-warning"><strong>Demo workspace</strong><p>This static demo has no authentication or shared database.</p></div>
+          </section>
+        </section>
+      </div>
+      <footer class="main-footer"><span>© 2026 Ledgerly Accounting</span><span>Built for learning · Double-entry principles</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-header"><div><p class="eyebrow">JOURNAL ENTRY</p><h2 id="detailTitle">Transaction details</h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
